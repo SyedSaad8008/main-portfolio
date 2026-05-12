@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prism — Glassmorphism Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--p1:#7c3aed;--p2:#db2777;--p3:#0ea5e9;--bg:#0f0a1e;--g:rgba(255,255,255,.06);--gb:rgba(255,255,255,.12)}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:#fff;font-family:'Outfit',sans-serif;overflow-x:hidden}
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-thumb{background:var(--p2)}
+
+.orbs{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);animation:fl 12s ease-in-out infinite}
+.orb1{width:480px;height:480px;background:radial-gradient(circle,rgba(124,58,237,.4),transparent);top:-80px;left:-80px;animation-delay:0s}
+.orb2{width:380px;height:380px;background:radial-gradient(circle,rgba(219,39,119,.35),transparent);top:40%;right:-80px;animation-delay:-4s}
+.orb3{width:320px;height:320px;background:radial-gradient(circle,rgba(14,165,233,.3),transparent);bottom:-40px;left:30%;animation-delay:-8s}
+@keyframes fl{0%,100%{transform:translate(0,0)}33%{transform:translate(28px,-28px)}66%{transform:translate(-18px,18px)}}
+
+.glass{background:var(--g);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--gb)}
+
+nav{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:1000;width:calc(100% - 72px);max-width:1080px;padding:15px 30px;display:flex;justify-content:space-between;align-items:center;border-radius:14px}
+.logo{font-size:1.15rem;font-weight:700;background:linear-gradient(135deg,var(--p1),var(--p2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.nl{display:flex;gap:28px;list-style:none}
+.nl a{color:rgba(255,255,255,.55);text-decoration:none;font-size:.83rem;font-weight:500;transition:color .3s}
+.nl a:hover{color:#fff}
+.h-btn{padding:9px 20px;border-radius:9px;background:linear-gradient(135deg,var(--p1),var(--p2));color:#fff;text-decoration:none;font-size:.8rem;font-weight:600;transition:opacity .3s}
+.h-btn:hover{opacity:.82}
+
+#hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;z-index:1;padding:120px 40px 60px;text-align:center}
+.hero-chip{display:inline-flex;align-items:center;gap:8px;padding:7px 18px;border-radius:100px;margin-bottom:28px;font-size:.8rem;color:rgba(255,255,255,.7);font-weight:500}
+.dot-g{width:7px;height:7px;background:#22c55e;border-radius:50%;box-shadow:0 0 10px #22c55e}
+h1.hh{font-size:clamp(2.6rem,7vw,5.8rem);font-weight:800;line-height:1.03;letter-spacing:-2px;margin-bottom:22px}
+h1.hh .gt{background:linear-gradient(135deg,#a78bfa,#f472b6,#38bdf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hs{font-size:1rem;color:rgba(255,255,255,.45);line-height:1.8;max-width:500px;margin:0 auto 44px;font-weight:300}
+.hb{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn-glow{pointer-events:auto;padding:13px 34px;border-radius:11px;background:linear-gradient(135deg,var(--p1),var(--p2));color:#fff;text-decoration:none;font-size:.88rem;font-weight:600;box-shadow:0 0 36px rgba(124,58,237,.4);transition:transform .3s,box-shadow .3s}
+.btn-glow:hover{transform:translateY(-3px);box-shadow:0 0 60px rgba(124,58,237,.6)}
+.btn-ol{pointer-events:auto;padding:13px 34px;border-radius:11px;color:rgba(255,255,255,.7);text-decoration:none;font-size:.88rem;font-weight:500;transition:color .3s}
+.btn-ol:hover{color:#fff}
+.cr{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:52px;position:relative;z-index:1}
+.mc{padding:18px 22px;border-radius:12px;min-width:148px;text-align:left}
+.mc .v{font-size:1.7rem;font-weight:700;background:linear-gradient(135deg,#a78bfa,#38bdf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1}
+.mc .l{font-size:.76rem;color:rgba(255,255,255,.38);margin-top:4px}
+
+.sec{position:relative;z-index:1;padding:96px 40px;max-width:1080px;margin:0 auto}
+.sl{font-size:.73rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.32);margin-bottom:10px}
+.st{font-size:clamp(1.7rem,4vw,2.9rem);font-weight:700;letter-spacing:-1px;margin-bottom:44px;line-height:1.1}
+
+/* ABOUT */
+.af{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+.at{color:rgba(255,255,255,.55);line-height:1.8;font-size:.92rem;font-weight:300}
+.at p{margin-bottom:14px}
+.af2{display:flex;flex-direction:column;gap:14px}
+.fi{padding:18px 22px;border-radius:12px;display:flex;gap:14px;align-items:center}
+.fi-ic{font-size:1.3rem}
+.fi-tx{font-size:.86rem;color:rgba(255,255,255,.55);line-height:1.6}
+
+/* PROJECTS */
+.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
+.pc{border-radius:18px;padding:28px;cursor:pointer;transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s;position:relative;overflow:hidden}
+.pc::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.07),transparent);opacity:0;transition:opacity .3s}
+.pc:hover{transform:translateY(-6px) scale(1.01);box-shadow:0 28px 70px rgba(0,0,0,.4)}
+.pc:hover::before{opacity:1}
+.pa{width:34px;height:3px;border-radius:2px;margin-bottom:20px}
+.pt-title{font-size:1.2rem;font-weight:700;margin-bottom:8px;letter-spacing:-.3px}
+.pd{font-size:.85rem;color:rgba(255,255,255,.45);line-height:1.7;margin-bottom:18px}
+.ps{display:flex;gap:7px;flex-wrap:wrap}
+.ptch{padding:4px 11px;border-radius:7px;font-size:.7rem;font-weight:500;background:rgba(255,255,255,.07);color:rgba(255,255,255,.55)}
+
+/* SKILLS + FRAME — tall sticky */
+.sf-outer2{position:relative;height:350vh;position:relative;z-index:1}
+.sf-inner2{position:sticky;top:0;height:100vh;display:flex;align-items:center;padding:0 40px}
+.sf-wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;width:100%;max-width:1080px;margin:0 auto}
+.sf-sk .sl{margin-bottom:10px}
+.sf-sk .st{margin-bottom:32px}
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.skc{padding:22px;border-radius:14px;text-align:center;transition:transform .3s}
+.skc:hover{transform:translateY(-4px)}
+.sk-ico{font-size:1.9rem;margin-bottom:10px}
+.sk-nm{font-size:.87rem;font-weight:600;margin-bottom:5px}
+.sk-lv{font-size:.72rem;color:rgba(255,255,255,.32)}
+.sk-bw{height:2px;background:rgba(255,255,255,.07);border-radius:1px;margin-top:9px;overflow:hidden}
+.sk-bf{height:100%;border-radius:1px;transform:scaleX(0);transform-origin:left;transition:transform 1.1s cubic-bezier(.16,1,.3,1)}
+/* Frame side */
+.sf-frame{position:sticky;top:100px}
+#frame-canvas{width:100%;border-radius:18px;display:block;box-shadow:0 0 60px rgba(219,39,119,.15)}
+.fm{display:flex;justify-content:space-between;margin-top:10px}
+.fm-lbl{font-size:.7rem;color:rgba(255,255,255,.3)}
+.fm-cnt{font-size:.7rem;color:#f472b6;font-weight:600}
+.fp{height:2px;background:rgba(255,255,255,.07);margin-top:7px;border-radius:1px;overflow:hidden}
+.fpf{height:100%;background:linear-gradient(90deg,var(--p1),var(--p2));width:0%;transition:width .04s}
+
+/* CONTACT */
+.cg{border-radius:22px;padding:52px;display:grid;grid-template-columns:1fr 1fr;gap:52px}
+.ch{font-size:clamp(1.4rem,3vw,2rem);font-weight:700;margin-bottom:14px;letter-spacing:-.5px}
+.cs{color:rgba(255,255,255,.45);font-size:.88rem;line-height:1.7;margin-bottom:28px}
+.cd{display:flex;align-items:center;gap:10px;color:rgba(255,255,255,.55);font-size:.86rem;margin-bottom:12px;text-decoration:none;transition:color .3s}
+.cd:hover{color:#fff}
+.gf{display:flex;flex-direction:column;gap:14px}
+.gfl{display:flex;flex-direction:column;gap:5px}
+.gfl label{font-size:.73rem;font-weight:600;color:rgba(255,255,255,.38);letter-spacing:.5px}
+.gfl input,.gfl textarea{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:9px;padding:11px 14px;color:#fff;font-family:'Outfit',sans-serif;font-size:.88rem;outline:none;resize:none;transition:border-color .3s}
+.gfl input:focus,.gfl textarea:focus{border-color:rgba(124,58,237,.5)}
+.gfl textarea{min-height:96px}
+.gs{padding:13px;border-radius:11px;background:linear-gradient(135deg,var(--p1),var(--p2));color:#fff;font-family:'Outfit',sans-serif;font-size:.88rem;font-weight:600;border:none;cursor:pointer;transition:opacity .3s;box-shadow:0 0 28px rgba(124,58,237,.3)}
+.gs:hover{opacity:.83}
+
+footer{position:relative;z-index:1;text-align:center;padding:36px;color:rgba(255,255,255,.22);font-size:.78rem}
+
+.rv{opacity:0;transform:translateY(40px) scale(.98);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+.rv.in{opacity:1;transform:translateY(0) scale(1)}
+.rv-l{opacity:0;transform:translateX(-50px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+.rv-l.in{opacity:1;transform:translateX(0)}
+.rv-r{opacity:0;transform:translateX(50px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+.rv-r.in{opacity:1;transform:translateX(0)}
+.rv-s{opacity:0;transform:scale(.9) translateY(24px);transition:opacity .85s cubic-bezier(.16,1,.3,1),transform .85s cubic-bezier(.16,1,.3,1)}
+.rv-s.in{opacity:1;transform:scale(1) translateY(0)}
+
+@media(max-width:768px){
+  nav{width:calc(100% - 28px);top:10px;padding:12px 18px}.nl{display:none}
+  #hero{padding:100px 20px 60px}
+  .af{grid-template-columns:1fr}
+  .sf-outer2{height:auto}
+  .sf-inner2{position:relative;height:auto;padding:72px 20px}
+  .sf-wrap{grid-template-columns:1fr}
+  .cg{grid-template-columns:1fr;padding:28px 18px}
+  .sec{padding:80px 20px}
+}
+#global-bg-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.15;
+}
+</style>
+</head>
+<body>
+<canvas id="global-bg-canvas"></canvas>
+<div class="orbs"><div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div></div>
+
+<nav class="glass">
+  <div class="logo">Syed Saad.</div>
+  <ul class="nl">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="h-btn">Hire Me</a>
+</nav>
+
+<section id="hero" style="position:relative">
+  <canvas id="canvas3d" style="position:absolute;width:100%;height:100%;top:0;left:0;z-index:0;pointer-events:auto;"></canvas>
+  <div style="position:relative;z-index:1;pointer-events:none;width:100%">
+    <div class="hero-chip glass"><span class="dot-g"></span>Computer Science Student</div>
+    <h1 class="hh">Building <span class="gt">Beautiful</span><br>Digital Experiences</h1>
+    <p class="hs">I'm Syed Saad, a developer & computer science student crafting immersive web experiences.</p>
+    <div class="hb">
+      <a href="#projects" class="btn-glow">Explore Work</a>
+      <a href="#contact" class="btn-ol glass">Get In Touch →</a>
+    </div>
+    <div class="cr">
+      <div class="mc glass"><div class="v">10+</div><div class="l">Projects Built</div></div>
+      <div class="mc glass"><div class="v">MAD</div><div class="l">Club Leader</div></div>
+      <div class="mc glass"><div class="v">2028</div><div class="l">B.E. Expected</div></div>
+      <div class="mc glass"><div class="v">4+</div><div class="l">Languages</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="sec" id="about">
+  <div class="rv">
+    <p class="sl">About</p>
+    <h2 class="st">Professional <span style="color:rgba(255,255,255,.3)">Summary.</span></h2>
+    <div class="af" style="grid-template-columns: 300px 1fr; align-items: start; gap: 48px;">
+      <div class="rv-l" style="height:100%">
+        <img src="img/saad.png" alt="Syed Saad" style="width:100%;height:100%;max-height:500px;border-radius:24px;object-fit:cover;border:2px solid rgba(255,255,255,0.2);box-shadow:0 16px 40px rgba(0,0,0,0.3)">
+      </div>
+      <div style="display:flex;flex-direction:column;gap:36px">
+        <div class="at rv-r">
+          <p>Motivated Computer Science student at Lords Institute of Engineering and Technology with strong experience in event coordination, app development, and innovative problem-solving.</p>
+          <p>Skilled in building real-world applications, managing projects, and leveraging AI for efficiency. Passionate about developing scalable digital products including web apps, mobile apps, and intelligent systems.</p>
+          
+          <h3 style="margin-top:20px;font-size:1.1rem;color:rgba(255,255,255,0.9)">Experience</h3>
+          <p style="font-size:0.9rem;color:rgba(255,255,255,0.7);margin-bottom:8px"><strong>MAD Club Leader</strong> (Mar 2026 – Present)<br><strong>Student Event Coordinator</strong> (Nov 2024 – Feb 2026)<br><em>Lords Institute of Engineering and Technology</em></p>
+          
+          <h3 style="margin-top:16px;font-size:1.1rem;color:rgba(255,255,255,0.9)">Education</h3>
+          <p style="font-size:0.9rem;color:rgba(255,255,255,0.7)"><strong>B.E. (CSE - AIML)</strong> - Expected Sep 2028<br><strong>Intermediate (MPC)</strong> - March 2024</p>
+        </div>
+        <div class="af2 rv-r" style="transition-delay:.1s;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px">
+          <div class="fi glass"><span class="fi-ic">⚡</span><span class="fi-tx">Cross-platform App Development</span></div>
+          <div class="fi glass"><span class="fi-ic">🌍</span><span class="fi-tx">Innovative AI Solutions</span></div>
+          <div class="fi glass"><span class="fi-ic">🎨</span><span class="fi-tx">Event Coordination & Management</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sec" id="projects">
+  <div class="rv">
+    <p class="sl">Work</p>
+    <h2 class="st">Featured Projects</h2>
+    <div class="pg">
+      <div class="pc glass rv-s" style="transition-delay:.05s"><div class="pa" style="background:linear-gradient(90deg,var(--p1),var(--p2))"></div><h3 class="pt-title">Video Divider Website</h3><p class="pd">A web tool to upload and split videos into multiple parts efficiently.</p><div class="ps"><span class="ptch">Python</span><span class="ptch">HTML/JS</span></div></div>
+      <div class="pc glass rv-s" style="transition-delay:.1s"><div class="pa" style="background:linear-gradient(90deg,var(--p2),var(--p3))"></div><h3 class="pt-title"><a href="https://richierich-nu.vercel.app/" target="_blank" style="color:inherit;text-decoration:none">Richie Rich Game ↗</a></h3><p class="pd">Designed quiz-based game with lifelines and timer system.</p><div class="ps"><span class="ptch">HTML/CSS</span><span class="ptch">JS</span></div></div>
+      <div class="pc glass rv-s" style="transition-delay:.15s"><div class="pa" style="background:linear-gradient(90deg,var(--p3),var(--p1))"></div><h3 class="pt-title"><a href="https://lords-eapcet.vercel.app" target="_blank" style="color:inherit;text-decoration:none">Lords EAPCET ↗</a></h3><p class="pd">Live exam preparation platform with structured question bank.</p><div class="ps"><span class="ptch">React</span><span class="ptch">Vercel</span></div></div>
+      <div class="pc glass rv-s" style="transition-delay:.2s"><div class="pa" style="background:linear-gradient(90deg,var(--p1),var(--p3))"></div><h3 class="pt-title">Solo Leveling Fitness App</h3><p class="pd">Gamified fitness app with leveling and rewards system.</p><div class="ps"><span class="ptch">React Native</span></div></div>
+      <div class="pc glass rv-s" style="transition-delay:.25s"><div class="pa" style="background:linear-gradient(90deg,var(--p2),var(--p1))"></div><h3 class="pt-title">App Fusion Event App</h3><p class="pd">Event management app featuring advanced notifications and scheduling.</p><div class="ps"><span class="ptch">Flutter</span><span class="ptch">Supabase</span></div></div>
+      <div class="pc glass rv-s" style="transition-delay:.3s"><div class="pa" style="background:linear-gradient(90deg,var(--p3),var(--p2))"></div><h3 class="pt-title">Campus Nexus</h3><p class="pd">Student ecosystem platform with announcements and events.</p><div class="ps"><span class="ptch">Flutter</span><span class="ptch">Supabase</span></div></div>
+      <div class="pc glass rv-s" style="transition-delay:.05s"><div class="pa" style="background:linear-gradient(90deg,var(--p1),var(--p2))"></div><h3 class="pt-title">Instant Sort Camera App</h3><p class="pd">AI-based image categorization and document detection.</p><div class="ps"><span class="ptch">Flutter</span><span class="ptch">AI/ML</span></div></div>
+      <div class="pc glass rv-s" style="transition-delay:.1s"><div class="pa" style="background:linear-gradient(90deg,var(--p2),var(--p3))"></div><h3 class="pt-title">Pet Sim & Town Game</h3><p class="pd">Casual game combining pet care and town-building mechanics.</p><div class="ps"><span class="ptch">Game Design</span></div></div>
+      <div class="pc glass rv-s" style="transition-delay:.15s"><div class="pa" style="background:linear-gradient(90deg,var(--p3),var(--p1))"></div><h3 class="pt-title">Cyborg AI Assistant</h3><p class="pd">AI assistant for automation and smart interactions.</p><div class="ps"><span class="ptch">AI APIs</span></div></div>
+      <div class="pc glass rv-s" style="transition-delay:.2s"><div class="pa" style="background:linear-gradient(90deg,var(--p1),var(--p3))"></div><h3 class="pt-title">Supabase Local Server</h3><p class="pd">Self-hosted backend system for authentication and storage.</p><div class="ps"><span class="ptch">Docker</span><span class="ptch">Ubuntu</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SKILLS + FRAME — tall sticky -->
+<div class="sf-outer2" id="skills">
+<div class="sf-inner2">
+<div class="sf-wrap">
+  <div class="sf-sk rv-l">
+    <p class="sl">Skills</p>
+    <h2 class="st">My Toolkit</h2>
+    <div class="sg">
+      <div class="skc glass"><div class="sk-ico">📱</div><div class="sk-nm">Web & Mobile Apps</div><div class="sk-lv">Expert</div><div class="sk-bw"><div class="sk-bf" data-w=".95" style="background:linear-gradient(90deg,var(--p1),var(--p3))"></div></div></div>
+      <div class="skc glass"><div class="sk-ico">🤖</div><div class="sk-nm">AI Utilization</div><div class="sk-lv">Expert</div><div class="sk-bw"><div class="sk-bf" data-w=".92" style="background:linear-gradient(90deg,var(--p2),var(--p1))"></div></div></div>
+      <div class="skc glass"><div class="sk-ico">💾</div><div class="sk-nm">Database Mgmt</div><div class="sk-lv">Advanced</div><div class="sk-bw"><div class="sk-bf" data-w=".88" style="background:linear-gradient(90deg,var(--p3),var(--p2))"></div></div></div>
+      <div class="skc glass"><div class="sk-ico">💡</div><div class="sk-nm">Problem Solving</div><div class="sk-lv">Advanced</div><div class="sk-bw"><div class="sk-bf" data-w=".92" style="background:linear-gradient(90deg,var(--p1),var(--p2))"></div></div></div>
+    </div>
+    
+    <div style="margin-top:40px">
+      <p class="sl" style="margin-bottom:14px">Certifications</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px">
+        <div class="glass" style="padding:12px;border-radius:8px"><div style="font-size:1.2rem;margin-bottom:4px">📄</div><div style="font-weight:600;font-size:0.75rem;margin-bottom:2px;color:#fff">IJRAEH Publication</div><div style="font-size:0.65rem;color:rgba(255,255,255,0.6)">2025</div></div>
+        <div class="glass" style="padding:12px;border-radius:8px"><div style="font-size:1.2rem;margin-bottom:4px">🤖</div><div style="font-weight:600;font-size:0.75rem;margin-bottom:2px;color:#fff">Robotics Academy</div><div style="font-size:0.65rem;color:rgba(255,255,255,0.6)">EXCELLENCE</div></div>
+        <div class="glass" style="padding:12px;border-radius:8px"><div style="font-size:1.2rem;margin-bottom:4px">🌐</div><div style="font-weight:600;font-size:0.75rem;margin-bottom:2px;color:#fff">Google Dev Groups</div><div style="font-size:0.65rem;color:rgba(255,255,255,0.6)">RANK 14</div></div>
+        <div class="glass" style="padding:12px;border-radius:8px"><div style="font-size:1.2rem;margin-bottom:4px">💻</div><div style="font-weight:600;font-size:0.75rem;margin-bottom:2px;color:#fff">MS Code2Skill</div><div style="font-size:0.65rem;color:rgba(255,255,255,0.6)">2K25</div></div>
+        <div class="glass" style="padding:12px;border-radius:8px"><div style="font-size:1.2rem;margin-bottom:4px">⚡</div><div style="font-weight:600;font-size:0.75rem;margin-bottom:2px;color:#fff">Prompt Tech</div><div style="font-size:0.65rem;color:rgba(255,255,255,0.6)">INNOVATION</div></div>
+        <div class="glass" style="padding:12px;border-radius:8px"><div style="font-size:1.2rem;margin-bottom:4px">🚀</div><div style="font-weight:600;font-size:0.75rem;margin-bottom:2px;color:#fff">App Fusion</div><div style="font-size:0.65rem;color:rgba(255,255,255,0.6)">2025</div></div>
+        <div class="glass" style="padding:12px;border-radius:8px"><div style="font-size:1.2rem;margin-bottom:4px">🏆</div><div style="font-weight:600;font-size:0.75rem;margin-bottom:2px;color:#fff">Smart India Hackathon</div><div style="font-size:0.65rem;color:rgba(255,255,255,0.6)">2026 PARTICIPANT</div></div>
+        <div class="glass" style="padding:12px;border-radius:8px"><div style="font-size:1.2rem;margin-bottom:4px">⚔️</div><div style="font-weight:600;font-size:0.75rem;margin-bottom:2px;color:#fff">HackPrix</div><div style="font-size:0.65rem;color:rgba(255,255,255,0.6)">2025 PARTICIPANT</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="sf-frame rv-r" style="transition-delay:.12s">
+    <canvas id="frame-canvas" width="700" height="470"></canvas>
+  </div>
+</div></div></div>
+
+<div class="sec" id="contact">
+  <div class="cg glass rv">
+    <div>
+      <h2 class="ch">Let's build something<br><span style="background:linear-gradient(135deg,#a78bfa,#f472b6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">extraordinary.</span></h2>
+      <p class="cs">Whether you need a web app, mobile application, or a custom solution — I'd love to hear about your project.</p>
+      <a href="mailto:syedsaadsyedsaad5@gmail.com" class="cd">📧 syedsaadsyedsaad5@gmail.com</a>
+      <a href="tel:+918008095540" class="cd">✆ +91 8008095540</a>
+      <a href="https://syedsaad8008.github.io/Portfolio" class="cd">◉ syedsaad8008.github.io/Portfolio</a>
+    </div>
+    <form class="gf" onsubmit="return false">
+      <div class="gfl"><label>Name</label><input type="text" placeholder="Your name"></div>
+      <div class="gfl"><label>Email</label><input type="email" placeholder="your@email.com"></div>
+      <div class="gfl"><label>Message</label><textarea placeholder="Tell me about your project..."></textarea></div>
+      <button class="gs">Send Message ✨</button>
+    </form>
+  </div>
+</div>
+
+<footer>© 2025 Syed Saad — Portfolio. Built with glass & gradients.</footer>
+
+<script>
+// Global background frame canvas (xiao_clan_symbol)
+(function(){
+  const canvas = document.getElementById('global-bg-canvas');
+  const ctx = canvas.getContext('2d');
+  const totalFrames = 151;
+  const frames = [];
+  let currentFrame = 0;
+  let lastDrawnFrame = -1;
+
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    lastDrawnFrame = -1; // force redraw
+    draw(currentFrame);
+  }
+  window.addEventListener('resize', resizeCanvas);
+  resizeCanvas();
+
+  function drawCover(img) {
+    const imgRatio = img.width / img.height;
+    const canvasRatio = canvas.width / canvas.height;
+    let drawWidth, drawHeight, offsetX, offsetY;
+    if (canvasRatio > imgRatio) {
+      drawWidth = canvas.width;
+      drawHeight = canvas.width / imgRatio;
+      offsetX = 0;
+      offsetY = (canvas.height - drawHeight) / 2;
+    } else {
+      drawWidth = canvas.height * imgRatio;
+      drawHeight = canvas.height;
+      offsetX = (canvas.width - drawWidth) / 2;
+      offsetY = 0;
+    }
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(img, offsetX, offsetY, drawWidth, drawHeight);
+  }
+
+  for(let i=1; i<=totalFrames; i++){
+    const img = new Image();
+    const pad = String(i).padStart(3, '0');
+    img.src = `xiao_clan_symbol/ezgif-frame-${pad}.png`;
+    img.onload = () => {
+      if(Math.round(currentFrame) === i-1) draw(currentFrame);
+    };
+    frames.push(img);
+  }
+
+  function draw(n) {
+    const idx = Math.max(0, Math.min(totalFrames - 1, Math.round(n)));
+    if(idx === lastDrawnFrame) return;
+    lastDrawnFrame = idx;
+    if(frames[idx] && frames[idx].complete && frames[idx].naturalWidth > 0) {
+      drawCover(frames[idx]);
+    }
+  }
+
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if(!ticking) {
+      window.requestAnimationFrame(() => {
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        const prog = Math.max(0, Math.min(1, window.scrollY / Math.max(scrollable, 1)));
+        currentFrame = prog * (totalFrames - 1);
+        draw(currentFrame);
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }, {passive: true});
+})();
+
+function frameSrc(i){const pad=String(i).padStart(3,'0');const delay=(i%6===2)?'0.05s':'0.04s';return `ezgif-split/frame_${pad}_delay-${delay}.gif`}
+
+function tick(){
+  document.querySelectorAll('.rv,.rv-l,.rv-r,.rv-s').forEach(el=>{
+    const r=el.getBoundingClientRect();
+    el.classList.toggle('in',r.top<window.innerHeight*.9&&r.bottom>window.innerHeight*.1);
+  });
+}
+window.addEventListener('scroll',tick,{passive:true});tick();
+
+// Orb parallax
+document.addEventListener('mousemove',e=>{
+  const mx=(e.clientX/window.innerWidth-.5)*28;
+  const my=(e.clientY/window.innerHeight-.5)*28;
+  document.querySelector('.orb1').style.transform=`translate(${mx}px,${my}px)`;
+  document.querySelector('.orb2').style.transform=`translate(${-mx*.7}px,${-my*.7}px)`;
+  document.querySelector('.orb3').style.transform=`translate(${mx*.5}px,${-my*.5}px)`;
+});
+
+// Skill bars bidirectional
+const sfWrap=document.getElementById('skills');
+function tickSk(){
+  const r=sfWrap.getBoundingClientRect();
+  const vis=r.top<window.innerHeight*.88&&r.bottom>0;
+  document.querySelectorAll('.sk-bf').forEach(f=>f.style.transform=vis?`scaleX(${f.dataset.w})`:'scaleX(0)');
+}
+window.addEventListener('scroll',tickSk,{passive:true});
+
+(function(){
+  const canvas=document.getElementById('frame-canvas');
+  const ctx=canvas.getContext('2d');
+  const total=144;const imgs=[];let cur=0,last=-1;
+  function removeCheckerboard(img) {
+    const c = document.createElement('canvas');
+    const w = img.width, h = img.height;
+    c.width = w; c.height = h;
+    const xCtx = c.getContext('2d', { willReadFrequently: true });
+    xCtx.drawImage(img, 0, 0);
+    const idata = xCtx.getImageData(0, 0, w, h);
+    const data = idata.data;
+    const stack = [0, w-1, (h-1)*w, (h-1)*w + (w-1)];
+    const visited = new Uint8Array(w * h);
+    for(let i=0; i<stack.length; i++) visited[stack[i]] = 1;
+    while(stack.length > 0) {
+      const idx = stack.pop();
+      const p = idx * 4;
+      const r = data[p], g = data[p+1], b = data[p+2];
+      if (r > 175 && Math.abs(r-g) < 18 && Math.abs(g-b) < 18) {
+        data[p+3] = 0;
+        const x = idx % w, y = Math.floor(idx / w);
+        const push = (ni) => { if (!visited[ni]) { visited[ni] = 1; stack.push(ni); } };
+        if (x > 0) push(idx - 1);
+        if (x < w - 1) push(idx + 1);
+        if (y > 0) push(idx - w);
+        if (y < h - 1) push(idx + w);
+        if (x > 0 && y > 0) push(idx - w - 1);
+        if (x < w - 1 && y > 0) push(idx - w + 1);
+        if (x > 0 && y < h - 1) push(idx + w - 1);
+        if (x < w - 1 && y < h - 1) push(idx + w + 1);
+      }
+    }
+    xCtx.putImageData(idata, 0, 0);
+    return c;
+  }
+
+  const processedImgs = new Array(total);
+  for(let i=0;i<total;i++){
+    const img=new Image();
+    img.src=frameSrc(i);
+    img.onload = () => {
+      processedImgs[i] = removeCheckerboard(img);
+      if(Math.round(cur)===i) draw(cur);
+    };
+  }
+
+  const bgImg=new Image();bgImg.src='frame_bg.png';
+  bgImg.onload=()=>draw(cur);
+
+  function drawBg(w,h){
+    if(bgImg.complete&&bgImg.naturalWidth>0){
+      ctx.drawImage(bgImg,0,0,w,h);
+      ctx.fillStyle='rgba(247,244,239,.8)';ctx.fillRect(0,0,w,h);
+    }else{
+      const g=ctx.createLinearGradient(0,0,w,h);
+      g.addColorStop(0,'#f7f4ef');g.addColorStop(1,'#edeae4');
+      ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+    }
+    ctx.strokeStyle='rgba(0,0,0,.04)';ctx.lineWidth=1;
+    for(let x=80;x<w;x+=80){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}
+    for(let y=80;y<h;y+=80){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}
+  }
+
+  function draw(n){
+    const idx=Math.max(0,Math.min(total-1,Math.round(n)));
+    if(idx===last)return;last=idx;
+    const w=canvas.width,h=canvas.height;
+    if(processedImgs[idx]){
+      drawBg(w,h);
+      ctx.drawImage(processedImgs[idx],0,0,w,h);
+    }else{
+      drawBg(w,h);
+    }
+  }
+  draw(0);
+  const outer=document.getElementById('skills');
+  window.addEventListener('scroll',()=>{
+    requestAnimationFrame(()=>{
+      const r=outer.getBoundingClientRect();
+      const s=Math.max(outer.offsetHeight-window.innerHeight,1);
+      cur=Math.max(0,Math.min(1,-r.top/s))*(total-1);
+      draw(cur);
+    });
+  },{passive:true});
+})();
+</script>
+<script type="module">
+import { Application } from 'https://unpkg.com/@splinetool/runtime@1.0.9/build/runtime.js';
+const canvas = document.getElementById('canvas3d');
+const app = new Application(canvas);
+app.load('https://prod.spline.design/wft0fqSA0INMMA8r/scene.splinecode');
+</script>
+</body>
+</html>
